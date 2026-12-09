@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I built a Python chatbot end to end, from architecture and service integration to testing and automated evaluation. It retrieves relevant document passages and generates answers with source references.">
+  <meta name="theme-color" content="#f2f1eb">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AI-assisted document search — Lucas Mitsudo">
+  <meta property="og:description" content="I built a Python chatbot end to end, from architecture and service integration to testing and automated evaluation. It retrieves relevant document passages and generates answers with source references.">
+  <meta property="og:url" content="https://lucaskey.github.io/chatbot-en.html">
+  <meta property="og:image" content="https://lucaskey.github.io/share-en.png">
+  <meta property="og:image:alt" content="Lucas Mitsudo — Python backend, data and AI">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="alternate" hreflang="pt-BR" href="https://lucaskey.github.io/chatbot.html">
+  <link rel="alternate" hreflang="en" href="https://lucaskey.github.io/chatbot-en.html">
+  <link rel="canonical" href="https://lucaskey.github.io/chatbot-en.html">
+  <title>AI-assisted document search — Lucas Mitsudo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="cases.js" defer></script>
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Skip to content</a>
+  <div class="container">
+    <header class="header">
+      <a class="brand" href="en.html#inicio" aria-label="Lucas Mitsudo, home">Lucas Mitsudo<span aria-hidden="true">.</span></a>
+      <nav aria-label="Main navigation">
+        <a href="en.html#projetos">Projects</a>
+        <a href="en.html#tecnologias">Technologies</a>
+        <a href="en.html#experiencia">Experience</a>
+        <a href="en.html#contato">Contact</a>
+      </nav>
+      <a class="header-contact" href="resume-lucas-mitsudo.pdf?v=20261209" download>Download résumé</a>
+      <nav class="language-switch" aria-label="Site language"><a href="chatbot.html" lang="pt-BR" aria-label="Ler em português">PT</a><a href="chatbot-en.html" lang="en" aria-current="page">EN</a></nav>
+    </header>
+    <main id="conteudo" class="case-page">
+      <div class="case-breadcrumb" id="top"><a href="en.html#projetos">Projects</a><span aria-hidden="true">/</span><span>Case study</span></div>
+      <section class="case-hero" aria-labelledby="case-title">
+        <p class="eyebrow">Revio · Developed end to end by Lucas Mitsudo</p>
+        <h1 id="case-title">AI-assisted document search</h1>
+        <p class="lead">I built a Python chatbot end to end, from architecture and service integration to testing and automated evaluation. It retrieves relevant document passages and generates answers with source references.</p>
+        <nav class="case-nav" aria-label="Case study navigation"><a href="#fluxo">How it works</a><a href="#decisoes">Challenges and decisions</a><a href="#gravacao">Watch real execution</a><a href="#demonstracao">Explore real cases</a><a href="#implementacao">End-to-end implementation</a></nav>
+      </section>
+      <div class="case-content">
+        <section class="case-section" id="fluxo" aria-labelledby="flow-title"><h2 id="flow-title">How it works</h2><figure aria-labelledby="flow-title" class="concept-flow">
+              
+              <ol class="pipeline" aria-label="AI query stages">
+                <li><strong>Question and scope</strong><span>Identify whether the question fits the available corpus.</span></li>
+                <li><strong>Hybrid retrieval</strong><span>Combine different ways of finding excerpts.</span></li>
+                <li><strong>Context</strong><span>Assemble information for the model.</span></li>
+                <li><strong>Answer</strong><span>Present the answer and references.</span></li>
+              </ol>
+            </figure></section>
+        <section class="case-section" id="decisoes"><div class="project-note"><h2>The challenge</h2><p class="muted">Retrieve related excerpts, preserve exceptions in the documents and allow readers to check the sources used in an answer.</p></div>
+<div class="project-note"><h2>Technical decisions</h2>
+  <div class="technical-decisions">
+    <article><h3>An explicit processing workflow</h3><p class="muted">I used LangGraph to organize question classification, document retrieval and answer generation. This separation makes the workflow easier to follow and supports handling of questions outside its scope.</p></article>
+    <article><h3>Multiple retrieval methods</h3><p class="muted">I combined semantic, lexical and structural search in Qdrant. Result fusion accounts for meaning, specific terms and relationships between legal provisions, removing duplicate passages before assembling the context.</p></article>
+    <article><h3>Evaluation at each stage</h3><p class="muted">I evaluated retrieval and answers separately. This helps identify whether a failure comes from document selection or text generation, and supports comparisons between configurations of the model served by Ollama.</p></article>
+  </div>
+</div>
+<div class="project-note"><h2>The deliverable</h2><p class="muted">A terminal application with streaming answers, references, service failure handling and automated evaluation. Questions recognized as outside its scope receive a limitation message.</p></div></section>
+        
+<section class="case-section" id="gravacao" aria-labelledby="recording-title">
+  <p class="eyebrow">Real execution · 25 seconds</p>
+  <h2 id="recording-title">Watch the chatbot in action</h2>
+  <p class="muted" id="recording-description">A question about the right to health, run in the original application. The recording shows the answer being generated, with references to articles 196 and 6 of the Brazilian Federal Constitution. The recording and transcript are in Portuguese.</p>
+  <figure class="recording">
+    <video controls playsinline preload="none" width="1440" height="1100" poster="chatbot-saude-preview.png" aria-label="Real chatbot execution answering a question about the right to health, in Portuguese" aria-describedby="recording-description recording-caption" lang="pt-BR">
+      <source src="chatbot-saude-25s.mp4" type="video/mp4">
+      Your browser does not support this video. <a href="chatbot-saude-25s.mp4">Download the recording</a>.
+    </video>
+    <figcaption id="recording-caption">Sped-up recording with no audio. Output from the original terminal application is displayed on a screen prepared for this recording.</figcaption>
+  </figure>
+  <div class="project-actions"><a class="button" href="chatbot-saude-transcript.txt" target="_blank" rel="noopener noreferrer" type="text/plain" hreflang="pt-BR">Read transcript in Portuguese<span class="visually-hidden"> (opens in a new tab)</span></a><a class="button" href="chatbot-saude-25s.mp4" download>Download video</a></div>
+</section>
+<section class="case-section" id="demonstracao" aria-labelledby="demo-title">
+  <h2 id="demo-title">From document to answer</h2>
+  <p class="muted">Two real project cases. Select a case and follow the same document through collection and the chatbot.</p>
+  <div class="case-selector" role="group" aria-label="Case to explore">
+    <button type="button" data-case-key="saude" aria-pressed="true" aria-controls="case-display">Right to health</button>
+    <button type="button" data-case-key="voto" aria-pressed="false" aria-controls="case-display">Voting and legal hierarchy</button>
+  </div>
+  <div class="demo-body" data-demo="chatbot" id="case-display">
+    <p class="demo-disclaimer">This demonstration replays collected text and saved project evaluation results. Source text, questions and responses are shown in their original Portuguese.</p>
+    <h3>Test case question</h3><p data-case-field="question" lang="pt-BR" class="case-question">O que a Constituição diz sobre o direito à saúde?</p>
+    <div class="demo-controls" role="group" aria-label="Evidence view">
+      <button type="button" data-view="recorded-response" aria-pressed="true" aria-controls="recorded-response">Recorded response</button>
+      <button type="button" data-view="case-validation" aria-pressed="false" aria-controls="case-validation">Case validation</button>
+    </div>
+    <div class="demo-view" aria-live="polite" aria-label="Evidence for the selected case">
+      <div class="chat-example" id="recorded-response" data-view-panel>
+        <h3>Provision</h3><p>Federal Constitution · <span data-case-field="reference" lang="pt-BR">Art. 196</span></p>
+        <blockquote data-case-field="text" lang="pt-BR">A saúde é direito de todos e dever do Estado, garantido mediante políticas sociais e econômicas que visem à redução do risco de doença e de outros agravos e ao acesso universal e igualitário às ações e serviços para sua promoção, proteção e recuperação.</blockquote>
+        <h3>Excerpt from the recorded response</h3><p data-case-field="answer" lang="pt-BR" class="recorded-answer">A Constituição Federal brasileira estabelece que a saúde é direito de todos e dever do Estado, garantido mediante políticas sociais e econômicas que visem à redução do risco de doença e de outros agravos e ao acesso universal e igualitário às ações e serviços para sua promoção, proteção e recuperação [1].</p>
+        <p class="demo-reference" data-case-note>Excerpt from the recorded response referring to article 196.</p>
+        <div class="case-complement" data-case-complement hidden>
+          <h3>Additional source context</h3><blockquote data-case-field="complement" lang="pt-BR" class="source-context"></blockquote>
+        </div>
+      </div>
+      <div id="case-validation" data-view-panel hidden>
+        <h3>Evidence recorded in the project</h3>
+        <ul class="case-evidence"><li>Question present in the test suite.</li><li>Provision identified in the collected corpus.</li><li>Expected reference found in the retrieval evaluation.</li><li>Response passed the automated content and citation criteria.</li></ul>
+        <p>Provision · <span data-case-field="reference" lang="pt-BR">Art. 196</span></p>
+      </div>
+    </div>
+  </div>
+  <div class="case-next">
+    <p>Explore the collected text, hierarchy and fields used to prepare this document.</p>
+    <a class="button button-primary" data-related-case href="scraping-en.html?case=saude#demonstracao">Explore how this document was collected</a>
+  </div>
+</section>
+        <section class="case-section" id="implementacao"><h2>End-to-end implementation</h2><div class="details-content">
+                <p>I designed the architecture and implemented the terminal interface, question classification, service integration, document retrieval and context selection.</p>
+                <p>I also integrated answer generation and implemented source references, failure handling, metrics logging, tests and automated evaluation of retrieval and answers.</p>
+              </div></section>
+        <p class="case-back"><a href="en.html#projetos">Back to portfolio</a></p>
+      </div>
+    </main>
+    <footer>
+      <span>Lucas Key Shibata Mitsudo</span>
+      <span>Python backend · São Paulo</span>
+      <nav aria-label="Footer links">
+        <a href="https://github.com/lucaskey" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
+        <a href="https://www.linkedin.com/in/lucas-key-shibata-mitsudo-59a78871/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a>
+        <a href="#top">Back to top</a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>

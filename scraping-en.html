@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I designed and built a Python pipeline that turns public documents into a searchable corpus, covering collection, structuring, storage and data validation.">
+  <meta name="theme-color" content="#f2f1eb">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Document collection and processing — Lucas Mitsudo">
+  <meta property="og:description" content="I designed and built a Python pipeline that turns public documents into a searchable corpus, covering collection, structuring, storage and data validation.">
+  <meta property="og:url" content="https://lucaskey.github.io/scraping-en.html">
+  <meta property="og:image" content="https://lucaskey.github.io/share-en.png">
+  <meta property="og:image:alt" content="Lucas Mitsudo — Python backend, data and AI">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="alternate" hreflang="pt-BR" href="https://lucaskey.github.io/scraping.html">
+  <link rel="alternate" hreflang="en" href="https://lucaskey.github.io/scraping-en.html">
+  <link rel="canonical" href="https://lucaskey.github.io/scraping-en.html">
+  <title>Document collection and processing — Lucas Mitsudo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="cases.js" defer></script>
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Skip to content</a>
+  <div class="container">
+    <header class="header">
+      <a class="brand" href="en.html#inicio" aria-label="Lucas Mitsudo, home">Lucas Mitsudo<span aria-hidden="true">.</span></a>
+      <nav aria-label="Main navigation">
+        <a href="en.html#projetos">Projects</a>
+        <a href="en.html#tecnologias">Technologies</a>
+        <a href="en.html#experiencia">Experience</a>
+        <a href="en.html#contato">Contact</a>
+      </nav>
+      <a class="header-contact" href="resume-lucas-mitsudo.pdf?v=20261209" download>Download résumé</a>
+      <nav class="language-switch" aria-label="Site language"><a href="scraping.html" lang="pt-BR" aria-label="Ler em português">PT</a><a href="scraping-en.html" lang="en" aria-current="page">EN</a></nav>
+    </header>
+    <main id="conteudo" class="case-page">
+      <div class="case-breadcrumb" id="top"><a href="en.html#projetos">Projects</a><span aria-hidden="true">/</span><span>Case study</span></div>
+      <section class="case-hero" aria-labelledby="case-title">
+        <p class="eyebrow">Revio · Developed end to end by Lucas Mitsudo</p>
+        <h1 id="case-title">Document collection and processing</h1>
+        <p class="lead">I designed and built a Python pipeline that turns public documents into a searchable corpus, covering collection, structuring, storage and data validation.</p>
+        <nav class="case-nav" aria-label="Case study navigation"><a href="#fluxo">How it works</a><a href="#decisoes">Challenges and decisions</a><a href="#demonstracao">Explore real cases</a><a href="#implementacao">End-to-end implementation</a></nav>
+      </section>
+      <div class="case-content">
+        <section class="case-section" id="fluxo" aria-labelledby="flow-title"><h2 id="flow-title">How it works</h2><figure aria-labelledby="flow-title" class="concept-flow scraper-flow">
+              
+              <div class="flow-source">Source page</div>
+              <div class="flow-branches">
+                <div class="flow-node"><strong>Main text</strong><span>Extract the page content.</span></div>
+                <div class="flow-node"><strong>Referenced links</strong><span>Collect documents concurrently.</span></div>
+              </div>
+              <ol class="flow-stages" aria-label="Stages after collection from both paths">
+                <li class="flow-node"><strong>HTML processing</strong><span>Handle inconsistent markup in legal provisions.</span></li>
+                <li class="flow-node"><strong>Structure and context</strong><span>Preserve hierarchy, references and origin.</span></li>
+                <li class="flow-node"><strong>Searchable corpus</strong><span>Prepare documents for retrieval.</span></li>
+              </ol>
+            </figure></section>
+        <section class="case-section" id="decisoes"><div class="project-note"><h2>The challenge</h2><p class="muted">The source HTML uses inconsistent markup. Paragraphs, clauses and subclauses required specific handling to preserve their position in the legal hierarchy. Collecting referenced documents also required coordinating concurrent requests and handling failures for individual links.</p></div>
+<div class="project-note"><h2>Technical decisions</h2>
+  <div class="technical-decisions">
+    <article><h3>Extraction tailored to the source</h3><p class="muted">I used Selenium to capture the main page HTML and implemented rules to recognize legal provisions. I handled markup variations to preserve the hierarchy of articles, paragraphs, clauses and subclauses.</p></article>
+    <article><h3>Controlled concurrency</h3><p class="muted">I organized collection of referenced documents with asyncio, concurrency limits and per-document caching. Different references to the same page can reuse the content already collected.</p></article>
+    <article><h3>Incremental updates</h3><p class="muted">I separated source change detection from embedding updates. This makes it possible to account for changes to text, metadata and embedding configuration.</p><p class="muted">Qdrant makes the vectors available for search. Optional MinIO/S3 synchronization preserves artifacts between runs, while Docker brings together the environment dependencies.</p></article>
+  </div>
+</div>
+<div class="project-note"><h2>The deliverable</h2><p class="muted">A searchable corpus with context and source references, supported by update routines and failure logging.</p></div></section>
+        
+<section class="case-section" id="demonstracao" aria-labelledby="demo-title">
+  <h2 id="demo-title">From document to answer</h2>
+  <p class="muted">Two real project cases. Select a case and follow the same document through collection and the chatbot.</p>
+  <div class="case-selector" role="group" aria-label="Case to explore">
+    <button type="button" data-case-key="saude" aria-pressed="true" aria-controls="case-display">Right to health</button>
+    <button type="button" data-case-key="voto" aria-pressed="false" aria-controls="case-display">Voting and legal hierarchy</button>
+  </div>
+  <div class="demo-body" data-demo="scraper" id="case-display">
+    <p class="demo-disclaimer">This demonstration replays collected text and saved project evaluation results. Source text, questions and responses are shown in their original Portuguese.</p>
+    <h3>Test case question</h3><p data-case-field="question" lang="pt-BR" class="case-question">O que a Constituição diz sobre o direito à saúde?</p>
+    <div class="demo-controls" role="group" aria-label="Evidence view">
+      <button type="button" data-view="collected-text" aria-pressed="true" aria-controls="collected-text">Collected text</button>
+      <button type="button" data-view="structured-record" aria-pressed="false" aria-controls="structured-record">Structured record</button>
+    </div>
+    <div class="demo-view" aria-live="polite" aria-label="Evidence for the selected case">
+      <div id="collected-text" data-view-panel>
+        <h3>Federal Constitution · <span data-case-field="reference" lang="pt-BR">Art. 196</span></h3>
+        <blockquote data-case-field="text" lang="pt-BR" class="demo-document">A saúde é direito de todos e dever do Estado, garantido mediante políticas sociais e econômicas que visem à redução do risco de doença e de outros agravos e ao acesso universal e igualitário às ações e serviços para sua promoção, proteção e recuperação.</blockquote>
+        <div data-case-parent-context hidden>
+          <h3>Context from parent provisions</h3><p data-case-field="parentContext" lang="pt-BR" class="source-context"></p>
+        </div>
+        <div class="case-complement" data-case-complement hidden>
+          <h3>Additional source context</h3><blockquote data-case-field="complement" lang="pt-BR" class="source-context"></blockquote>
+        </div>
+      </div>
+      <div id="structured-record" data-view-panel hidden>
+        <h3>Structured record</h3>
+        <dl class="demo-record">
+          <div><dt>Type</dt><dd data-case-type>Article</dd></div>
+          <div><dt>Provision</dt><dd><span data-case-field="reference" lang="pt-BR">Art. 196</span></dd></div>
+          <div><dt>Legal context</dt><dd><span data-case-field="context" lang="pt-BR">TÍTULO VIII DA ORDEM SOCIAL · CAPÍTULO II DA SEGURIDADE SOCIAL · Seção II DA SAÚDE · Art. 196.</span></dd></div>
+          <div><dt>Preserved hierarchy</dt><dd><ol class="legal-path" data-case-hierarchy><li lang="pt-BR">Art. 196.</li></ol></dd></div>
+          <div><dt>Status at collection</dt><dd>In force</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+  <div class="case-next">
+    <p>Continue the same case in the chatbot, with its question, saved response and validation.</p>
+    <a class="button button-primary" data-related-case href="chatbot-en.html?case=saude#demonstracao">Explore this document in the chatbot</a>
+  </div>
+</section>
+        <section class="case-section" id="implementacao"><h2>End-to-end implementation</h2><div class="details-content">
+                <p>I designed the architecture and implemented collection of the main page and referenced documents, handling of HTML variations, data structuring and preservation of context and sources.</p>
+                <p>I also implemented concurrency control, storage, embedding preparation, search integration, incremental updates, failure handling and data validation.</p>
+              </div></section>
+        <p class="case-back"><a href="en.html#projetos">Back to portfolio</a></p>
+      </div>
+    </main>
+    <footer>
+      <span>Lucas Key Shibata Mitsudo</span>
+      <span>Python backend · São Paulo</span>
+      <nav aria-label="Footer links">
+        <a href="https://github.com/lucaskey" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
+        <a href="https://www.linkedin.com/in/lucas-key-shibata-mitsudo-59a78871/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a>
+        <a href="#top">Back to top</a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>

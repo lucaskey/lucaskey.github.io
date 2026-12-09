@@ -1,0 +1,15 @@
+Usuário: O que a Constituição diz sobre o direito à saúde?
+Assistente: A Constituição Federal brasileira estabelece que a saúde é direito de todos e dever do Estado, garantido mediante políticas sociais e econômicas que visem à redução do risco de doença e de outros agravos e ao acesso universal e igualitário às ações e serviços para sua promoção, proteção e recuperação [1]. Além disso, o direito à saúde é classificado como um dos direitos sociais, junto com a educação, a alimentação, o trabalho, a moradia, o transporte, o lazer, a segurança, a previdência social, a proteção à maternidade e à infância, a assistência aos desamparados [2].
+
+**Fontes**
+
+**[1]** Constituição Federal, Art. 196.  
+Trecho: ARTIGO | TÍTULO VIII DA ORDEM SOCIAL | CAPÍTULO II DA SEGURIDADE SOCIAL | Seção II DA SAÚDE | Art. 196. | Art. 196. A saúde é direito de todos e dever do Estado, garantido mediante políticas sociais e econômicas que visem à redução do risco de doença e de outros agravos e ao acesso universal e igual...  
+Fonte: https://www.planalto.gov.br/ccivil_03/Constituicao/Constituicao.htm
+
+**[2]** Constituição Federal, Art. 6º.  
+Trecho: ARTIGO | TÍTULO II DOS DIREITOS E GARANTIAS FUNDAMENTAIS | CAPÍTULO II DOS DIREITOS SOCIAIS | Art. 6º | Art. 6º São direitos sociais a educação, a saúde, a alimentação, o trabalho, a moradia, o transporte, o lazer, a segurança, a previdência social, a proteção à maternidade e à infância, a assistênc...  
+Fonte: https://www.planalto.gov.br/ccivil_03/Constituicao/Constituicao.htm
+
+Usuário: sair
+Encerrando o chatbot. Até logo!
